@@ -116,9 +116,21 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://127.0.0.1:7890/event",
-            "timeout": 1
+            "type": "command",
+            "command": "curl.exe",
+            "timeout": 2,
+            "args": [
+              "-s",
+              "-m",
+              "1",
+              "-X",
+              "POST",
+              "-H",
+              "Content-Type: application/json",
+              "--data-binary",
+              "@-",
+              "http://127.0.0.1:7890/event"
+            ]
           }
         ]
       }

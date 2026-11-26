@@ -84,6 +84,9 @@ Checked against the Claude Code hooks reference (Nov 2026):
 - **`SessionStart` can't be an HTTP hook** (command and MCP-tool hooks only),
   so that one event posts through `curl.exe` (ships with Windows) as an
   `async` command hook.
+- **`SessionEnd` also posts through `curl.exe`** (a synchronous command
+  hook, so it finishes before Claude Code exits). As an HTTP hook it never
+  reached the widget, so every `/clear` left the old session's row behind.
 - **`PermissionRequest` is hooked for amber.** The `permission_prompt`
   notification only fires after the prompt has sat for about six seconds
   without typing; `PermissionRequest` fires the moment it appears.
